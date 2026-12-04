@@ -45,19 +45,25 @@ export const Footer = () => {
   );
 };
 
+/* La ilustración llena la pantalla y el cierre (texto, logos) va encima, abajo: todo cabe en el área visible. */
 const ClosingFrame = styled.div`
-  position: relative;
-  width: 100%;
+  position: absolute;
+  inset: 0;
   background: #09030d;
-  img { display: block; width: 100%; height: auto; }
-  &::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #09030d 0%, transparent 10%, transparent 95%, #09030d 100%); }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  &::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #09030d 0%, transparent 12%, transparent 50%, rgba(9, 3, 13, .88) 78%, #09030d 100%); }
+
+  @media (max-width: 720px) and (orientation: portrait) {
+    position: relative;
+    img { height: auto; }
+  }
 `;
 
 const ClosingCopy = styled.div`
   position: relative;
   z-index: 1;
   width: min(1120px, 100%);
-  margin: 1.5rem auto 3rem;
+  margin: 1.5rem auto clamp(1.2rem, 4svh, 3rem);
   padding: 0 1.25rem;
   box-sizing: border-box;
   span { color: var(--aqua-text); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
@@ -66,6 +72,11 @@ const ClosingCopy = styled.div`
 
 const FooterSection = styled.footer`
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  box-sizing: border-box;
   overflow: hidden;
   padding: 0 0 1.1rem;
   color: #f6e9c7;
@@ -178,7 +189,7 @@ const Divider = styled.div`
 const Copyright = styled.p`
   position: relative;
   z-index: 1;
-  margin: 2rem 0 0;
+  margin: clamp(1rem, 3svh, 2rem) 0 0;
   padding-top: 0.85rem;
   border-top: 1px solid rgba(246, 233, 199, 0.15);
   color: rgba(246, 233, 199, 0.56);

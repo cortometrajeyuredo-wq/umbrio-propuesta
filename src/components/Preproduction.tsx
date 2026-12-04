@@ -15,12 +15,9 @@ type Enlarged = { src: string; alt: string; title: string };
 
 const items = archive as ArchiveItem[];
 
-// Bocetos provisionales con el papel en blanco (scripts/export_sketch_white.py); las versiones definitivas llegan después.
+// Generadas con scripts/build_preproduction.py (los bocetos ya salen con el papel blanqueado).
 const imageUrl = (item: ArchiveItem, thumb: boolean) =>
-  item.section === 'texturas'
-    // Texturas con fondo transparente (el PNG original), exportadas a WebP.
-    ? `/preproduccion/${item.id}${thumb ? '-thumb' : ''}.webp`
-    : `/preproduccion/${item.id}${thumb ? '-thumb' : ''}${item.section === 'bocetos' ? '-blanco' : ''}.jpg`;
+  `/preproduccion/${item.id}${thumb ? '-thumb' : ''}.${item.section === 'texturas' ? 'webp' : 'jpg'}`;
 
 // Exportado con scripts/export_storyboard.py.
 const STORYBOARD_PAGE_COUNT = 109;

@@ -48,7 +48,7 @@ test('game and sign-language controls expose honest publication and media states
   assert.match(game, /Google Play/);
   assert.match(game, /App Store/);
   assert.match(lsc, /videoSrcMobile\?/);
-  assert.match(lsc, /<source media="\(max-width: 639px\)"/);
+  assert.match(lsc, /const consultaMovil = "\(max-width: 1023px\)"/);
   assert.match(html, /rel="icon"/);
 });
 

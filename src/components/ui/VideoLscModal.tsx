@@ -1,9 +1,13 @@
 import styled from "styled-components";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+/* Mismo corte que el diseño móvil del sitio: por debajo de 1024px se usa el corte vertical. */
+const consultaMovil = "(max-width: 1023px)";
+const esMovil = () => typeof window !== "undefined" && window.matchMedia(consultaMovil).matches;
 
 interface VideoLscModalProps {
   videoSrc: string;
-  /** Corte vertical para celular. Si no existe, se recorta el horizontal al intérprete. */
+  /** Corte vertical para celular y tablet (<1024px). Si no existe, se recorta el horizontal al intérprete. */
   videoSrcMobile?: string;
   /** Distancia desde el borde superior de la sección en escritorio (deja libre el menú). */
   $top?: string;
@@ -19,6 +23,16 @@ interface VideoLscModalProps {
 export const VideoLscModal = ({ videoSrc, videoSrcMobile, $top = "24px", $flotaEnMovil = false }: VideoLscModalProps) => {
   const [abierto, setAbierto] = useState(true);
   const [reproduciendo, setReproduciendo] = useState(true);
+  const [movil, setMovil] = useState(esMovil);
+
+  useEffect(() => {
+    const consulta = window.matchMedia(consultaMovil);
+    const actualizar = () => setMovil(consulta.matches);
+    consulta.addEventListener("change", actualizar);
+    return () => consulta.removeEventListener("change", actualizar);
+  }, []);
+
+  const fuente = movil && videoSrcMobile ? videoSrcMobile : videoSrc;
   const videoRef = useRef<HTMLVideoElement>(null);
   const reabrirRef = useRef<HTMLButtonElement>(null);
   const cerrarRef = useRef<HTMLButtonElement>(null);
@@ -53,17 +67,16 @@ export const VideoLscModal = ({ videoSrc, videoSrcMobile, $top = "24px", $flotaE
   return (
     <Marco $top={$top} $flota={$flotaEnMovil} aria-label="Interpretación en lengua de señas colombiana">
       <Video
+        key={fuente}
         ref={videoRef}
+        src={fuente}
         autoPlay
         loop
         muted
         playsInline
         onPlay={() => setReproduciendo(true)}
         onPause={() => setReproduciendo(false)}
-      >
-        {videoSrcMobile && <source media="(max-width: 639px)" src={videoSrcMobile} type="video/mp4" />}
-        <source src={videoSrc} type="video/mp4" />
-      </Video>
+      />
 
       <Cerrar ref={cerrarRef} type="button" onClick={cerrarVideo} aria-label="Cerrar interpretación en lengua de señas">
         <span aria-hidden="true">✕</span>

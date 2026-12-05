@@ -1,5 +1,5 @@
 import perro3d from "../assets/personajes/perro_1.webp";
-import perro2d from "../assets/personajes/perro_2d.png";
+import perro2d from "../assets/personajes/perro_2d.webp";
 import noah3d from "../assets/production/comp_noah.png";
 import noah2d from "../assets/personajes/Noah.webp";
 import mano2d from "../assets/personajes/manopeluda_colorscript.jpg";

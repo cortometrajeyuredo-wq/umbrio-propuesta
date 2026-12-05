@@ -100,7 +100,7 @@ const Carousel = styled.div`
   /* Escritorio: reserva solo la parte del modal LSC (esquina superior derecha) que invade las tarjetas. */
   @media (min-width: 1024px) {
     box-sizing: border-box;
-    padding-right: max(0px, calc(clamp(170px, min(17vw, 27vh), 290px) + clamp(12px, 2.5vw, 36px) + 1rem - max(1.25rem, (100vw - 1320px) / 2)));
+    padding-right: max(0px, calc(var(--lsc-width) + clamp(12px, 2.5vw, 36px) + 1rem - max(1.25rem, (100vw - 1320px) / 2)));
   }
 `;
 

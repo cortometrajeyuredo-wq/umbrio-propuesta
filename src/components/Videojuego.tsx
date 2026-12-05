@@ -111,7 +111,7 @@ const Inner = styled.div`
   /* Escritorio: reserva solo la parte del modal LSC (esquina superior derecha) que invade el contenido,
      descontando el margen que ya queda a la derecha (padding de la sección o centrado del máximo de 1380px). */
   @media (min-width: 1024px) {
-    padding-right: max(0px, calc(clamp(170px, min(17vw, 27vh), 290px) + clamp(12px, 2.5vw, 36px) + 1.5rem - max(clamp(1.25rem, 5vw, 5rem), (100vw - 1380px) / 2)));
+    padding-right: max(0px, calc(var(--lsc-width) + clamp(12px, 2.5vw, 36px) + 1.5rem - max(clamp(1.25rem, 5vw, 5rem), (100vw - 1380px) / 2)));
     box-sizing: border-box;
   }
 `;

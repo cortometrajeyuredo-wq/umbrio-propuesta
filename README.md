@@ -54,7 +54,7 @@ La página presenta una selección para público general. Evita divulgar documen
 - Reemplazar los marcos CSS provisionales del juego, equipo y llamadas a la acción por las ilustraciones definitivas de piedra, runas y gemas. Activar los botones de Google Play y App Store solo cuando existan sus fichas públicas.
 - `VideoLscModal` acepta `videoSrcMobile` opcional; conectar ahí los cortes verticales cuando se entreguen. La fuente horizontal actual sigue disponible como respaldo.
 - Los textos de portada y las descripciones públicas requieren la revisión editorial de publicidad mencionada en la reunión.
-- **Renders LSC finales**: Inicio, Videojuego y Equipo ya usan `lsc_*_horizontal.mp4` (escritorio) y `lsc_*_vertical.mp4` (celular y tablet, <1024px).
+- **Renders LSC finales**: Inicio, Videojuego y Equipo ya usan `lsc_*_horizontal.mp4` (escritorio) y `lsc_*_vertical.mp4` (celular y tablet, <1024px). Con `?lsc=640` en la URL se usa la regla anterior (vertical solo <640px) para que la profesora compare.
 - **Video LSC del Artbook**: no existe; hay que pedírselo a Dayana. Mientras tanto el Artbook muestra "Interpretación LSC del artbook: próximamente".
 - **Tráiler oficial**: `Cortometraje.tsx` usa el reproductor nativo con `trailer-simulado.mp4` (solo la portada, 30 s) rotulado como simulación. Al llegar el tráiler, cambiar ese import. `Trailer.mp4` es la interpretación LSC del tráiler, no el tráiler.
 - **Fondo con bocetos en delineado** para preproducción (pedido a publicidad/diseño); hoy se usa `fondotextura.webp`.

@@ -1,8 +1,12 @@
 import styled from "styled-components";
 import { useEffect, useRef, useState } from "react";
 
-/* Mismo corte que el diseño móvil del sitio: por debajo de 1024px se usa el corte vertical. */
-const consultaMovil = "(max-width: 1023px)";
+/*
+ * Por debajo de 1024px (mismo corte que el diseño móvil del sitio) se usa el corte vertical.
+ * Con ?lsc=640 en la URL se aplica la regla anterior (solo celular, <640px) para comparar ambas.
+ */
+const reglaAnterior = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("lsc") === "640";
+const consultaMovil = reglaAnterior ? "(max-width: 639px)" : "(max-width: 1023px)";
 const esMovil = () => typeof window !== "undefined" && window.matchMedia(consultaMovil).matches;
 
 interface VideoLscModalProps {
@@ -17,8 +21,8 @@ interface VideoLscModalProps {
 
 /*
  * Interpretación en Lengua de Señas Colombiana (LSC).
- * Los videos son 16:9 con la intérprete al centro y franjas de color a los lados;
- * el marco vertical con object-fit: cover muestra solo a la intérprete.
+ * En escritorio el marco es horizontal y muestra el video completo; en móvil el marco es vertical
+ * y usa el corte vertical (o recorta el horizontal al intérprete si no hay corte vertical).
  */
 export const VideoLscModal = ({ videoSrc, videoSrcMobile, $top = "24px", $flotaEnMovil = false }: VideoLscModalProps) => {
   const [abierto, setAbierto] = useState(true);
@@ -65,7 +69,7 @@ export const VideoLscModal = ({ videoSrc, videoSrcMobile, $top = "24px", $flotaE
   }
 
   return (
-    <Marco $top={$top} $flota={$flotaEnMovil} aria-label="Interpretación en lengua de señas colombiana">
+    <Marco $top={$top} $flota={$flotaEnMovil} $horizontal={!movil} aria-label="Interpretación en lengua de señas colombiana">
       <Video
         key={fuente}
         ref={videoRef}
@@ -129,10 +133,10 @@ const esquina = ($top: string, $flota: boolean) => $flota ? `
   }
 `;
 
-const Marco = styled.aside<{ $top: string; $flota: boolean }>`
+const Marco = styled.aside<{ $top: string; $flota: boolean; $horizontal: boolean }>`
   ${({ $top, $flota }) => esquina($top, $flota)}
-  width: clamp(170px, min(17vw, 27vh), 290px);
-  aspect-ratio: 3 / 4;
+  width: var(--lsc-width);
+  aspect-ratio: ${({ $horizontal }) => ($horizontal ? "1700 / 1080" : "3 / 4")};
   overflow: hidden;
   border: 2px solid var(--lavender);
   border-radius: 10px;
@@ -140,7 +144,7 @@ const Marco = styled.aside<{ $top: string; $flota: boolean }>`
   box-shadow: 0 14px 34px rgba(0, 0, 0, .55);
 
   @media (min-width: 640px) and (max-width: 1023px) {
-    width: clamp(150px, 22vw, 210px);
+    width: ${({ $horizontal }) => ($horizontal ? "clamp(240px, 36vw, 340px)" : "clamp(150px, 22vw, 210px)")};
   }
   @media (max-width: 639px) {
     width: min(132px, 34vw);

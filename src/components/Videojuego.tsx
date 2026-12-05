@@ -5,12 +5,13 @@ import fondo from "../assets/img/fondoCorto.webp";
 import capturaMenu from "../assets/game/captura-menu.png";
 import capturaEncuentro from "../assets/game/captura-encuentro.png";
 import capturaAcertijo from "../assets/game/captura-acertijo.png";
-import juegoLsc from "../assets/videos/APP_STORE .mp4";
+import juegoLsc from "../assets/videos/lsc_appstore_horizontal.mp4";
+import juegoLscVertical from "../assets/videos/lsc_appstore_vertical.mp4";
 import { VideoLscModal } from "./ui/VideoLscModal";
 
 export const Videojuego = () => (
   <Section id="Juego" data-reveal aria-labelledby="game-title">
-    <VideoLscModal videoSrc={juegoLsc} />
+    <VideoLscModal videoSrc={juegoLsc} videoSrcMobile={juegoLscVertical} />
     <Inner>
       <Intro>
         <Kicker className="kicker"><span /> Videojuego</Kicker>

@@ -53,7 +53,7 @@ test("team roster is reachable from the page and navigation", async () => {
   const [team, roster, app, menu] = await Promise.all([source("src/components/Equipo.tsx"), source("src/data/equipoData.ts"), source("src/App.tsx"), source("src/components/Menu.tsx")]);
   assert.match(team, /aria-roledescription="carrusel"/);
   assert.match(team, /Ver siguientes integrantes/);
-  assert.match(team, /<VideoLscModal videoSrc={equipoLsc} \/>/);
+  assert.match(team, /<VideoLscModal videoSrc={equipoLsc} videoSrcMobile={equipoLscVertical} \/>/);
   assert.doesNotMatch(team, /<details|<summary/);
   assert.match(roster, /Ivonne Espíndola/);
   assert.equal((roster.match(/\bid: \d+,/g) ?? []).length, 47);

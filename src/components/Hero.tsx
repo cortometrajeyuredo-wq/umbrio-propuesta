@@ -3,9 +3,8 @@ import sombreron from '../assets/img/sombreron_pose_espalda.webp';
 import banner from '../assets/img/banner.webp';
 import { Menu } from './Menu';
 import { VideoLscModal } from './ui/VideoLscModal';
-// TODO: reemplazar por los renders de bienvenida en LSC cuando el equipo de animación los entregue.
-import inicioLsc from '../assets/videos/Inicio.mp4';
-import inicioLscVertical from '../assets/videos/Inicio1.mp4';
+import inicioLsc from '../assets/videos/lsc_inicio_horizontal.mp4';
+import inicioLscVertical from '../assets/videos/lsc_inicio_vertical.mp4';
 
 // Sin botones de llamada: el menú ya lleva al corto y al juego.
 export const Hero = () => (

@@ -4,7 +4,8 @@ import styled from "styled-components";
 
 import { teamMembers } from "../data/equipoData";
 import { VideoLscModal } from "./ui/VideoLscModal";
-import equipoLsc from "../assets/videos/Equipo.mp4";
+import equipoLsc from "../assets/videos/lsc_equipo_horizontal.mp4";
+import equipoLscVertical from "../assets/videos/lsc_equipo_vertical.mp4";
 
 const visibleCount = 4;
 
@@ -20,7 +21,7 @@ export const Equipo = () => {
 
   return (
     <Section id="Equipo" data-reveal>
-      <VideoLscModal videoSrc={equipoLsc} />
+      <VideoLscModal videoSrc={equipoLsc} videoSrcMobile={equipoLscVertical} />
       <Inner>
         <Intro>
           <span className="kicker">Las personas detrás de Umbrío</span>
